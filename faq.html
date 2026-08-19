@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>FAQ | Savrasa</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #f4f0e7;
+            --paper: #fbf9f3;
+            --ink: #171714;
+            --saffron: #c87932;
+            --olive: #60643b;
+            --muted: #77766d;
+            --line: rgba(23,23,20,.14);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--cream);
+            color: var(--ink);
+            font-family: "DM Sans", sans-serif;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        .nav-wrap {
+            position: fixed;
+            top: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+
+            width: min(1440px, calc(100% - 56px));
+
+            z-index: 1000;
+        }
+
+        .navbar {
+            height: 78px;
+
+            padding: 0 22px 0 28px;
+
+            border-radius: 42px;
+
+            background: rgba(251,249,243,.9);
+
+            backdrop-filter: blur(18px);
+
+            border: 1px solid rgba(255,255,255,.5);
+
+            box-shadow: 0 15px 45px rgba(25,24,18,.08);
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .brand-mark {
+            width: 43px;
+            height: 43px;
+
+            border-radius: 50%;
+
+            background: var(--ink);
+            color: var(--cream);
+
+            display: grid;
+            place-items: center;
+
+            font-family: "Playfair Display", serif;
+            font-size: 21px;
+            font-style: italic;
+        }
+
+        .brand-name {
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: .08em;
+        }
+
+        .brand-sub {
+            display: block;
+
+            margin-top: 3px;
+
+            font-size: 9px;
+            color: var(--muted);
+
+            letter-spacing: .17em;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 34px;
+
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-links a {
+            position: relative;
+            padding: 28px 0;
+        }
+
+        .nav-links a::after {
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            bottom: 20px;
+
+            width: 0;
+            height: 2px;
+
+            background: var(--saffron);
+
+            transition: width .3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-button {
+            background: var(--ink);
+            color: white;
+
+            padding: 14px 22px;
+
+            border-radius: 28px;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            transition: .3s ease;
+        }
+
+        .nav-button:hover {
+            background: var(--saffron);
+            transform: translateY(-2px);
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .faq-hero {
+            min-height: 600px;
+
+            padding: 185px 7vw 100px;
+
+            background: var(--ink);
+
+            color: var(--cream);
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+        .faq-hero::before {
+            content: "?";
+
+            position: absolute;
+
+            right: 4vw;
+            bottom: -100px;
+
+            font-family: "Playfair Display", serif;
+
+            font-size: 420px;
+
+            line-height: 1;
+
+            font-style: italic;
+
+            color: rgba(255,255,255,.035);
+
+            pointer-events: none;
+        }
+
+        .hero-label {
+            color: #d98b49;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            letter-spacing: .22em;
+
+            text-transform: uppercase;
+        }
+
+        .faq-hero h1 {
+            max-width: 950px;
+
+            margin-top: 25px;
+
+            font-size: clamp(65px, 9vw, 135px);
+
+            line-height: .8;
+
+            letter-spacing: -.075em;
+        }
+
+        .faq-hero h1 em {
+            color: #d98b49;
+
+            font-family: "Playfair Display", serif;
+
+            font-weight: 500;
+
+            font-style: italic;
+        }
+
+        .hero-bottom {
+            margin-top: 50px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: end;
+
+            gap: 60px;
+        }
+
+        .hero-description {
+            max-width: 520px;
+
+            color: #aaa99f;
+
+            font-size: 13px;
+
+            line-height: 1.9;
+        }
+
+        .hero-note {
+            color: #77766e;
+
+            font-size: 9px;
+
+            font-weight: 700;
+
+            letter-spacing: .16em;
+
+            text-transform: uppercase;
+
+            white-space: nowrap;
+        }
+
+
+        /* =====================================================
+           FAQ SECTION
+        ===================================================== */
+
+        .faq-section {
+            padding: 125px 7vw 140px;
+        }
+
+        .faq-intro {
+            display: grid;
+
+            grid-template-columns: .75fr 1.25fr;
+
+            gap: 80px;
+
+            align-items: start;
+
+            margin-bottom: 75px;
+        }
+
+        .faq-intro h2 {
+            font-size: clamp(42px, 5vw, 70px);
+
+            line-height: .88;
+
+            letter-spacing: -.065em;
+        }
+
+        .faq-intro h2 em {
+            color: var(--olive);
+
+            font-family: "Playfair Display", serif;
+
+            font-weight: 500;
+        }
+
+        .faq-intro-text {
+            max-width: 510px;
+
+            color: #6d6b62;
+
+            font-size: 13px;
+
+            line-height: 1.9;
+        }
+
+        .faq-list {
+            border-top: 1px solid var(--line);
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--line);
+        }
+
+        .faq-question {
+            width: 100%;
+
+            border: 0;
+
+            background: transparent;
+
+            padding: 31px 4px;
+
+            display: grid;
+
+            grid-template-columns: 65px 1fr 48px;
+
+            gap: 25px;
+
+            align-items: center;
+
+            text-align: left;
+
+            color: var(--ink);
+
+            cursor: pointer;
+
+            font-family: inherit;
+        }
+
+        .faq-number {
+            color: var(--saffron);
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            letter-spacing: .15em;
+        }
+
+        .faq-question-text {
+            font-size: clamp(17px, 2vw, 23px);
+
+            font-weight: 600;
+
+            letter-spacing: -.02em;
+
+            transition: transform .3s ease;
+        }
+
+        .faq-icon {
+            width: 38px;
+            height: 38px;
+
+            border: 1px solid rgba(23,23,20,.18);
+
+            border-radius: 50%;
+
+            display: grid;
+
+            place-items: center;
+
+            font-size: 20px;
+
+            font-weight: 400;
+
+            transition:
+                transform .35s ease,
+                background .35s ease,
+                color .35s ease;
+        }
+
+        .faq-question:hover .faq-question-text {
+            transform: translateX(8px);
+        }
+
+        .faq-question:hover .faq-icon {
+            border-color: var(--saffron);
+        }
+
+        .faq-answer {
+            display: grid;
+
+            grid-template-rows: 0fr;
+
+            transition: grid-template-rows .45s ease;
+        }
+
+        .faq-answer-inner {
+            overflow: hidden;
+
+            padding-left: 90px;
+            padding-right: 90px;
+
+            color: #6e6c63;
+
+            font-size: 13px;
+
+            line-height: 1.9;
+        }
+
+        .faq-item.open .faq-answer {
+            grid-template-rows: 1fr;
+        }
+
+        .faq-item.open .faq-answer-inner {
+            padding-bottom: 32px;
+        }
+
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+
+            background: var(--saffron);
+
+            border-color: var(--saffron);
+
+            color: white;
+        }
+
+
+        /* =====================================================
+           FEATURE STRIP
+        ===================================================== */
+
+        .feature-strip {
+            background: #e7e1d5;
+
+            padding: 95px 7vw;
+
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 1px;
+        }
+
+        .feature {
+            padding: 25px 40px;
+
+            border-left: 1px solid var(--line);
+        }
+
+        .feature:first-child {
+            border-left: 0;
+        }
+
+        .feature-number {
+            color: var(--saffron);
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            letter-spacing: .15em;
+        }
+
+        .feature h3 {
+            margin-top: 14px;
+
+            font-size: 23px;
+
+            letter-spacing: -.035em;
+        }
+
+        .feature p {
+            margin-top: 10px;
+
+            max-width: 280px;
+
+            color: #77756d;
+
+            font-size: 11px;
+
+            line-height: 1.75;
+        }
+
+
+        /* =====================================================
+           CTA
+        ===================================================== */
+
+        .faq-cta {
+            min-height: 520px;
+
+            padding: 110px 7vw;
+
+            background: var(--olive);
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+        .faq-cta::before {
+            content: "S";
+
+            position: absolute;
+
+            right: 2vw;
+            bottom: -160px;
+
+            font-family: "Playfair Display", serif;
+
+            font-size: 500px;
+
+            line-height: 1;
+
+            font-style: italic;
+
+            color: rgba(255,255,255,.045);
+        }
+
+        .cta-content {
+            max-width: 900px;
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+        .cta-label {
+            color: #e4a36b;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            letter-spacing: .2em;
+
+            text-transform: uppercase;
+        }
+
+        .faq-cta h2 {
+            margin-top: 20px;
+
+            font-size: clamp(52px, 7vw, 100px);
+
+            line-height: .83;
+
+            letter-spacing: -.07em;
+        }
+
+        .faq-cta h2 em {
+            color: #e4a36b;
+
+            font-family: "Playfair Display", serif;
+
+            font-weight: 500;
+        }
+
+        .faq-cta p {
+            max-width: 500px;
+
+            margin-top: 28px;
+
+            color: rgba(255,255,255,.72);
+
+            font-size: 13px;
+
+            line-height: 1.85;
+        }
+
+        .cta-button {
+            display: inline-block;
+
+            margin-top: 32px;
+
+            padding: 16px 24px;
+
+            border-radius: 28px;
+
+            background: white;
+
+            color: var(--ink);
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            transition: .3s ease;
+        }
+
+        .cta-button:hover {
+            background: var(--saffron);
+
+            color: white;
+
+            transform: translateY(-3px);
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+            background: var(--ink);
+
+            color: white;
+
+            padding: 75px 7vw 30px;
+        }
+
+        .footer-top {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: end;
+
+            gap: 60px;
+
+            padding-bottom: 50px;
+
+            border-bottom: 1px solid rgba(255,255,255,.12);
+        }
+
+        .footer-brand {
+            font-size: 30px;
+
+            font-weight: 700;
+
+            letter-spacing: .08em;
+        }
+
+        .footer-brand small {
+            display: block;
+
+            color: #77766e;
+
+            font-size: 9px;
+
+            margin-top: 8px;
+
+            letter-spacing: .16em;
+        }
+
+        .footer-editorial {
+            display: flex;
+
+            align-items: center;
+
+            gap: 45px;
+        }
+
+        .footer-tagline {
+            max-width: 360px;
+
+            color: #aaa99e;
+
+            font-family: "Playfair Display", serif;
+
+            font-size: 21px;
+
+            line-height: 1.35;
+
+            font-style: italic;
+        }
+
+        .footer-cta {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 18px;
+
+            padding: 15px 20px;
+
+            border: 1px solid rgba(255,255,255,.28);
+
+            color: white;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            letter-spacing: .12em;
+
+            transition: .3s ease;
+        }
+
+        .footer-cta span {
+            color: #d98b49;
+
+            font-size: 17px;
+
+            transition: transform .3s ease;
+        }
+
+        .footer-cta:hover {
+            background: #d98b49;
+
+            border-color: #d98b49;
+        }
+
+        .footer-cta:hover span {
+            color: white;
+
+            transform: translateX(4px);
+        }
+
+        .footer-bottom {
+            padding-top: 25px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            color: #68675f;
+
+            font-size: 11px;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 1000px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .faq-intro {
+                grid-template-columns: 1fr;
+
+                gap: 30px;
+            }
+
+            .hero-bottom {
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+            .feature-strip {
+                grid-template-columns: 1fr;
+            }
+
+            .feature {
+                border-left: 0;
+
+                border-top: 1px solid var(--line);
+
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+            .feature:first-child {
+                border-top: 0;
+            }
+
+            .footer-top {
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+        }
+
+
+        @media (max-width: 700px) {
+
+            .nav-wrap {
+                width: calc(100% - 24px);
+
+                top: 12px;
+            }
+
+            .navbar {
+                height: 68px;
+
+                padding: 0 13px;
+            }
+
+            .brand-name {
+                font-size: 12px;
+            }
+
+            .brand-sub {
+                font-size: 7px;
+            }
+
+            .nav-button {
+                padding: 11px 15px;
+
+                font-size: 11px;
+            }
+
+            .faq-hero {
+                padding: 135px 22px 80px;
+
+                min-height: 560px;
+            }
+
+            .faq-hero h1 {
+                font-size: 67px;
+            }
+
+            .faq-hero::before {
+                font-size: 300px;
+            }
+
+            .faq-section {
+                padding: 90px 22px;
+            }
+
+            .faq-question {
+                grid-template-columns: 38px 1fr 40px;
+
+                gap: 14px;
+
+                padding: 25px 0;
+            }
+
+            .faq-number {
+                font-size: 9px;
+            }
+
+            .faq-question-text {
+                font-size: 16px;
+            }
+
+            .faq-icon {
+                width: 34px;
+                height: 34px;
+
+                font-size: 18px;
+            }
+
+            .faq-answer-inner {
+                padding-left: 52px;
+                padding-right: 20px;
+            }
+
+            .feature-strip {
+                padding: 70px 22px;
+            }
+
+            .faq-cta {
+                padding: 90px 22px;
+
+                min-height: 500px;
+            }
+
+            .faq-cta h2 {
+                font-size: 57px;
+            }
+
+            footer {
+                padding-left: 22px;
+
+                padding-right: 22px;
+            }
+
+            .footer-editorial {
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 25px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+
+                gap: 12px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         NAVIGATION
+    ===================================================== -->
+
+    <div class="nav-wrap">
+
+        <nav class="navbar">
+
+
+            <a href="index.html" class="brand">
+
+                <div class="brand-mark">
+                    S
+                </div>
+
+                <div>
+
+                    <div class="brand-name">
+                        SAVRASA
+                    </div>
+
+                    <span class="brand-sub">
+                        HING MANUFACTURING
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <div class="nav-links">
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="about.html">
+                    About
+                </a>
+
+                <a href="services.html">
+                    Manufacturing
+                </a>
+
+                <a href="faq.html" class="active">
+                    FAQ
+                </a>
+
+                <a href="contact.html">
+                    Contact
+                </a>
+
+            </div>
+
+
+            <a href="contact.html" class="nav-button">
+                Enquire
+            </a>
+
+
+        </nav>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         HERO
+    ===================================================== -->
+
+    <section class="faq-hero">
+
+
+        <div class="hero-label">
+            06 / Questions & answers
+        </div>
+
+
+        <h1>
+            Questions,
+            <em>answered.</em>
+        </h1>
+
+
+        <div class="hero-bottom">
+
+            <p class="hero-description">
+                A little clarity goes a long way. Here are answers
+                to the questions that commonly come up around
+                manufacturing, quality, packaging and supply.
+            </p>
+
+
+            <div class="hero-note">
+                Manufacturing · Quality · Supply
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =====================================================
+         FAQ
+    ===================================================== -->
+
+    <section class="faq-section">
+
+
+        <div class="faq-intro">
+
+
+            <h2>
+                Before we
+                <em>begin.</em>
+            </h2>
+
+
+            <p class="faq-intro-text">
+                Whether you're exploring a new manufacturing
+                requirement or looking for a dependable supply
+                partner, these answers give you a quick view of
+                how Savrasa approaches production and business
+                requirements.
+            </p>
+
+
+        </div>
+
+
+
+        <div class="faq-list">
+
+
+            <div class="faq-item open">
+
+                <button class="faq-question">
+
+                    <span class="faq-number">
+                        01
+                    </span>
+
+                    <span class="faq-question-text">
+                        What does Savrasa manufacture?
+                    </span>
+
+                    <span class="faq-icon">
+                        +
+                    </span>
+
+                </button>
+
+
+                <div class="faq-answer">
+
+                    <div class="faq-answer-inner">
+
+                        Savrasa focuses on the controlled
+                        manufacturing and processing of hing-based
+                        products, connecting raw material handling,
+                        processing, blending, quality control,
+                        packaging and supply.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+                    <span class="faq-number">
+                        02
+                    </span>
+
+                    <span class="faq-question-text">
+                        Where does the manufacturing process begin?
+                    </span>
+
+                    <span class="faq-icon">
+                        +
+                    </span>
+
+                </button>
+
+
+                <div class="faq-answer">
+
+                    <div class="faq-answer-inner">
+
+                        The process begins with incoming raw material
+                        handling and preparation. Material is assessed
+                        and prepared according to the requirements of
+                        the next production stage.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+                    <span class="faq-number">
+                        03
+                    </span>
+
+                    <span class="faq-question-text">
+                        How do you maintain consistency during production?
+                    </span>
+
+                    <span class="faq-icon">
+                        +
+                    </span>
+
+                </button>
+
+
+                <div class="faq-answer">
+
+                    <div class="faq-answer-inner">
+
+                        Consistency is supported through controlled
+                        processing stages, defined production practices,
+                        blending and quality checks throughout the
+                        manufacturing journey.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+                    <span class="faq-number">
+                        04
+                    </span>
+
+                    <span class="faq-question-text">
+                        Is quality control part of the manufacturing process?
+                    </span>
+
+                    <span class="faq-icon">
+                        +
+                    </span>
+
+                </button>
+
+
+                <div class="faq-answer">
+
+                    <div class="faq-answer-inner">
+
+                        Yes. Quality control is integrated into the
+                        manufacturing workflow. Inspection and
+                        verification help ensure that finished material
+                        is suitable before it moves toward packaging
+                        and dispatch.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+                    <span class="faq-number">
+                        05
+                    </span>
+
+                    <span class="faq-question-text">
+                        Can you support bulk requirements?
+                    </span>
+
+                    <span class="faq-icon">
+                        +
+                    </span>
+
+                </button>
+
+
+                <div class="faq-answer">
+
+                    <div class="faq-answer-inner">
+
+                        Savrasa is structured around organised
+                        manufacturing, storage, packaging and dispatch,
+                        allowing requirements to be discussed according
+                        to production and supply needs.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+                    <span class="faq-number">
+                        06
+                    </span>
+
+                    <span class="faq-question-text">
+                        How is finished product packaged?
+                    </span>
+
+                    <span class="faq-icon">
+                        +
+                    </span>
+
+                </button>
+
+
+                <div class="faq-answer">
+
+                    <div class="faq-answer-inner">
+
+                        Finished material moves through the designated
+                        packaging stage before organised storage and
+                        dispatch. Packaging requirements can be
+                        discussed according to the intended supply
+                        format.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+                    <span class="faq-number">
+                        07
+                    </span>
+
+                    <span class="faq-question-text">
+                        How do you handle finished-product storage?
+                    </span>
+
+                    <span class="faq-icon">
+                        +
+                    </span>
+
+                </button>
+
+
+                <div class="faq-answer">
+
+                    <div class="faq-answer-inner">
+
+                        Finished products are moved into organised
+                        storage before dispatch, helping maintain a
+                        structured flow between production and supply.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+                    <span class="faq-number">
+                        08
+                    </span>
+
+                    <span class="faq-question-text">
+                        Can I discuss a specific manufacturing requirement?
+                    </span>
+
+                    <span class="faq-icon">
+                        +
+                    </span>
+
+                </button>
+
+
+                <div class="faq-answer">
+
+                    <div class="faq-answer-inner">
+
+                        Absolutely. The best way to understand a
+                        requirement is to discuss it directly.
+                        Share your product, quantity, packaging or
+                        supply requirements and the Savrasa team can
+                        take the conversation forward.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+                    <span class="faq-number">
+                        09
+                    </span>
+
+                    <span class="faq-question-text">
+                        Do you work with distributors and business buyers?
+                    </span>
+
+                    <span class="faq-icon">
+                        +
+                    </span>
+
+                </button>
+
+
+                <div class="faq-answer">
+
+                    <div class="faq-answer-inner">
+
+                        Savrasa is positioned around B2B manufacturing
+                        and supply requirements. Business buyers,
+                        distributors and other commercial requirements
+                        can be discussed directly with the team.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+                    <span class="faq-number">
+                        10
+                    </span>
+
+                    <span class="faq-question-text">
+                        How can I get in touch with Savrasa?
+                    </span>
+
+                    <span class="faq-icon">
+                        +
+                    </span>
+
+                </button>
+
+
+                <div class="faq-answer">
+
+                    <div class="faq-answer-inner">
+
+                        Use the Enquire button in the navigation or
+                        the contact section below to start a conversation
+                        about your requirement.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =====================================================
+         FEATURE STRIP
+    ===================================================== -->
+
+    <section class="feature-strip">
+
+
+        <div class="feature">
+
+            <div class="feature-number">
+                01 / MATERIAL
+            </div>
+
+            <h3>
+                Start with the source.
+            </h3>
+
+            <p>
+                Controlled material handling forms the first
+                part of a dependable manufacturing journey.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-number">
+                02 / PROCESS
+            </div>
+
+            <h3>
+                Build with control.
+            </h3>
+
+            <p>
+                Defined production stages connect preparation,
+                processing and blending.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-number">
+                03 / SUPPLY
+            </div>
+
+            <h3>
+                Finish with confidence.
+            </h3>
+
+            <p>
+                Quality checks, packaging, storage and dispatch
+                complete the journey.
+            </p>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =====================================================
+         CTA
+    ===================================================== -->
+
+    <section class="faq-cta">
+
+
+        <div class="cta-content">
+
+
+            <div class="cta-label">
+                Still have a question?
+            </div>
+
+
+            <h2>
+                Let's talk about
+                <em>your requirement.</em>
+            </h2>
+
+
+            <p>
+                Sometimes the quickest answer is a conversation.
+                Tell us what you're looking for and let's explore
+                the right way forward.
+            </p>
+
+
+            <a
+                href="contact.html"
+                class="cta-button"
+            >
+                Start a Conversation →
+            </a>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ===================================================== -->
+
+    <footer>
+
+
+        <div class="footer-top">
+
+
+            <div class="footer-brand">
+
+                SAVRASA
+
+                <small>
+                    HING MANUFACTURING
+                </small>
+
+            </div>
+
+
+            <div class="footer-editorial">
+
+
+                <p class="footer-tagline">
+                    From distinctive material to dependable supply.
+                </p>
+
+
+                <a
+                    href="contact.html"
+                    class="footer-cta"
+                >
+                    START A CONVERSATION
+
+                    <span>
+                        →
+                    </span>
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <span>
+                © 2026 Savrasa Manufacturing
+            </span>
+
+            <span>
+                Material · Process · Precision
+            </span>
+
+        </div>
+
+
+    </footer>
+
+
+
+    <!-- =====================================================
+         FAQ JAVASCRIPT
+    ===================================================== -->
+
+    <script>
+
+        const faqItems =
+            document.querySelectorAll(".faq-item");
+
+
+        faqItems.forEach(item => {
+
+            const button =
+                item.querySelector(".faq-question");
+
+
+            button.addEventListener("click", () => {
+
+
+                const isOpen =
+                    item.classList.contains("open");
+
+
+                faqItems.forEach(otherItem => {
+
+                    otherItem.classList.remove("open");
+
+                });
+
+
+                if (!isOpen) {
+
+                    item.classList.add("open");
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,2635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Manufacturing | Savrasa</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #f4f0e7;
+            --paper: #fbf9f3;
+            --ink: #171714;
+            --olive: #60643b;
+            --saffron: #c87932;
+            --muted: #77766d;
+            --line: rgba(23,23,20,.14);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--cream);
+            color: var(--ink);
+            font-family: "DM Sans", sans-serif;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        .nav-wrap {
+            position: fixed;
+            top: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+
+            width: min(1440px, calc(100% - 56px));
+
+            z-index: 1000;
+        }
+
+        .navbar {
+            height: 78px;
+
+            padding: 0 22px 0 28px;
+
+            border: 1px solid rgba(255,255,255,.45);
+
+            border-radius: 42px;
+
+            background: rgba(251,249,243,.88);
+
+            backdrop-filter: blur(18px);
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            box-shadow: 0 15px 45px rgba(25,24,18,.08);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .brand-mark {
+            width: 43px;
+            height: 43px;
+
+            border-radius: 50%;
+
+            background: var(--ink);
+            color: var(--cream);
+
+            display: grid;
+            place-items: center;
+
+            font-family: "Playfair Display", serif;
+
+            font-size: 21px;
+            font-style: italic;
+        }
+
+        .brand-name {
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: .08em;
+        }
+
+        .brand-sub {
+            display: block;
+
+            margin-top: 3px;
+
+            font-size: 9px;
+            color: var(--muted);
+            letter-spacing: .17em;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 34px;
+
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-links a {
+            position: relative;
+            padding: 28px 0;
+        }
+
+        .nav-links a::after {
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            bottom: 20px;
+
+            width: 0;
+            height: 2px;
+
+            background: var(--saffron);
+
+            transition: width .3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-button {
+            background: var(--ink);
+            color: white;
+
+            padding: 14px 22px;
+
+            border-radius: 28px;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            transition: .3s ease;
+        }
+
+        .nav-button:hover {
+            background: var(--saffron);
+            transform: translateY(-2px);
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .manufacturing-hero {
+            min-height: 730px;
+
+            padding: 160px 6vw 85px;
+
+            background: var(--ink);
+            color: var(--cream);
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 70px;
+
+            align-items: center;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+        .manufacturing-hero::before {
+            content: "PROCESS";
+
+            position: absolute;
+
+            right: -50px;
+            bottom: -85px;
+
+            font-size: 18vw;
+
+            font-weight: 800;
+
+            letter-spacing: -.09em;
+
+            color: rgba(255,255,255,.025);
+
+            pointer-events: none;
+        }
+
+        .hero-label {
+            color: #d98b49;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            letter-spacing: .22em;
+
+            text-transform: uppercase;
+        }
+
+        .manufacturing-hero h1 {
+            max-width: 750px;
+
+            margin-top: 23px;
+
+            font-size: clamp(60px, 8vw, 120px);
+
+            line-height: .8;
+
+            letter-spacing: -.075em;
+        }
+
+        .manufacturing-hero h1 em {
+            display: block;
+
+            margin-left: 55px;
+            margin-top: 10px;
+
+            color: #d98b49;
+
+            font-family: "Playfair Display", serif;
+
+            font-weight: 500;
+
+            font-style: italic;
+        }
+
+        .hero-description {
+            max-width: 510px;
+
+            margin-top: 32px;
+
+            color: #aaa99f;
+
+            font-size: 14px;
+
+            line-height: 1.9;
+        }
+
+        .hero-meta {
+            margin-top: 35px;
+
+            display: flex;
+
+            gap: 35px;
+
+            color: #77766e;
+
+            font-size: 9px;
+
+            font-weight: 700;
+
+            letter-spacing: .15em;
+
+            text-transform: uppercase;
+        }
+
+        .hero-meta span {
+            color: #d98b49;
+        }
+
+        .hero-visual {
+            height: 540px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            border-radius: 32px;
+        }
+
+        .hero-visual img {
+            height: 100%;
+
+            object-fit: cover;
+
+            opacity: .9;
+
+            transition: transform .8s ease;
+        }
+
+        .hero-visual:hover img {
+            transform: scale(1.04);
+        }
+
+        .hero-image-tag {
+            position: absolute;
+
+            left: 22px;
+            bottom: 22px;
+
+            padding: 14px 18px;
+
+            background: rgba(23,23,20,.88);
+
+            backdrop-filter: blur(12px);
+
+            color: white;
+
+            font-size: 9px;
+
+            font-weight: 700;
+
+            letter-spacing: .15em;
+        }
+
+
+        /* =====================================================
+           PROCESS INTRO
+        ===================================================== */
+
+        .process-intro {
+            padding: 125px 7vw 90px;
+        }
+
+        .section-label {
+            color: var(--saffron);
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            letter-spacing: .2em;
+
+            text-transform: uppercase;
+        }
+
+        .process-intro-grid {
+            margin-top: 18px;
+
+            display: grid;
+
+            grid-template-columns: 1.1fr .9fr;
+
+            gap: 70px;
+
+            align-items: end;
+        }
+
+        .process-intro h2 {
+            max-width: 850px;
+
+            font-size: clamp(48px, 6vw, 88px);
+
+            line-height: .86;
+
+            letter-spacing: -.065em;
+        }
+
+        .process-intro h2 em {
+            color: var(--olive);
+
+            font-family: "Playfair Display", serif;
+
+            font-weight: 500;
+        }
+
+        .process-intro-grid p {
+            max-width: 400px;
+
+            color: #6b6a61;
+
+            font-size: 13px;
+
+            line-height: 1.9;
+        }
+
+
+        /* =====================================================
+           PROCESS CARDS
+        ===================================================== */
+
+        .process-cards {
+            padding: 0 7vw 130px;
+
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 25px;
+        }
+
+        .process-card {
+            min-height: 580px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            border-radius: 30px;
+
+            background: var(--ink);
+
+            color: white;
+        }
+
+        .process-card img {
+            height: 100%;
+
+            object-fit: cover;
+
+            opacity: .72;
+
+            transition:
+                transform .8s ease,
+                opacity .5s ease;
+        }
+
+        .process-card:hover img {
+            transform: scale(1.07);
+
+            opacity: .5;
+        }
+
+        .process-card::after {
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+                linear-gradient(
+                    to top,
+                    rgba(10,10,9,.92),
+                    rgba(10,10,9,.05) 65%
+                );
+        }
+
+        .process-card-content {
+            position: absolute;
+
+            z-index: 2;
+
+            left: 30px;
+            right: 30px;
+            bottom: 30px;
+        }
+
+        .process-card-number {
+            color: #d98b49;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            letter-spacing: .18em;
+        }
+
+        .process-card h3 {
+            margin-top: 12px;
+
+            font-size: 38px;
+
+            line-height: .9;
+
+            letter-spacing: -.045em;
+        }
+
+        .process-card p {
+            max-width: 410px;
+
+            margin-top: 15px;
+
+            color: #c1c0b8;
+
+            font-size: 11px;
+
+            line-height: 1.8;
+        }
+
+        .process-card-arrow {
+            position: absolute;
+
+            z-index: 3;
+
+            top: 25px;
+            right: 25px;
+
+            width: 43px;
+            height: 43px;
+
+            border: 1px solid rgba(255,255,255,.35);
+
+            border-radius: 50%;
+
+            display: grid;
+            place-items: center;
+
+            transition:
+                background .3s ease,
+                transform .3s ease;
+        }
+
+        .process-card:hover .process-card-arrow {
+            background: var(--saffron);
+
+            border-color: var(--saffron);
+
+            transform: rotate(45deg);
+        }
+
+
+        /* =====================================================
+           PRODUCTION FLOW
+        ===================================================== */
+
+        .process-flow {
+            background: #e6e0d4;
+
+            padding: 140px 7vw;
+        }
+
+        .flow-heading {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: end;
+
+            gap: 50px;
+        }
+
+        .flow-heading h2 {
+            margin-top: 18px;
+
+            font-size: clamp(48px, 6vw, 85px);
+
+            line-height: .86;
+
+            letter-spacing: -.065em;
+        }
+
+        .flow-heading h2 em {
+            color: var(--olive);
+
+            font-family: "Playfair Display", serif;
+
+            font-weight: 500;
+        }
+
+        .flow-heading p {
+            max-width: 380px;
+
+            color: #6c6a61;
+
+            font-size: 12px;
+
+            line-height: 1.85;
+        }
+
+        .flow-list {
+            margin-top: 75px;
+
+            border-top: 1px solid var(--line);
+        }
+
+        .flow-row {
+            display: grid;
+
+            grid-template-columns: 80px 1fr 1fr 45px;
+
+            gap: 30px;
+
+            align-items: center;
+
+            padding: 28px 5px;
+
+            border-bottom: 1px solid var(--line);
+
+            transition:
+                padding .35s ease,
+                background .35s ease;
+        }
+
+        .flow-row:hover {
+            padding-left: 20px;
+
+            background: rgba(255,255,255,.3);
+        }
+
+        .flow-num {
+            color: var(--saffron);
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            letter-spacing: .15em;
+        }
+
+        .flow-row h3 {
+            font-size: 22px;
+        }
+
+        .flow-row p {
+            color: #77756d;
+
+            font-size: 11px;
+
+            line-height: 1.7;
+        }
+
+        .flow-arrow {
+            width: 35px;
+            height: 35px;
+
+            border: 1px solid #aaa79d;
+
+            border-radius: 50%;
+
+            display: grid;
+
+            place-items: center;
+
+            transition: .3s ease;
+        }
+
+        .flow-row:hover .flow-arrow {
+            background: var(--ink);
+
+            color: white;
+
+            border-color: var(--ink);
+        }
+
+
+        /* =====================================================
+           QUALITY
+        ===================================================== */
+
+        .quality {
+            padding: 140px 7vw;
+
+            background: var(--ink);
+
+            color: var(--cream);
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+        .quality::before {
+            content: "QC";
+
+            position: absolute;
+
+            right: -20px;
+            bottom: -100px;
+
+            font-size: 280px;
+
+            font-weight: 800;
+
+            color: rgba(255,255,255,.025);
+        }
+
+        .quality-grid {
+            display: grid;
+
+            grid-template-columns: .85fr 1.15fr;
+
+            gap: 70px;
+
+            align-items: center;
+        }
+
+        .quality-copy h2 {
+            margin-top: 20px;
+
+            font-size: clamp(50px, 6vw, 90px);
+
+            line-height: .85;
+
+            letter-spacing: -.07em;
+        }
+
+        .quality-copy h2 em {
+            color: #d98b49;
+
+            font-family: "Playfair Display", serif;
+
+            font-weight: 500;
+        }
+
+        .quality-copy p {
+            max-width: 450px;
+
+            margin-top: 30px;
+
+            color: #aaa99f;
+
+            font-size: 13px;
+
+            line-height: 1.85;
+        }
+
+        .quality-image {
+            height: 530px;
+
+            overflow: hidden;
+
+            border-radius: 30px;
+        }
+
+        .quality-image img {
+            height: 100%;
+
+            object-fit: cover;
+
+            transition: transform .8s ease;
+        }
+
+        .quality-image:hover img {
+            transform: scale(1.05);
+        }
+
+
+        /* =====================================================
+           PACKAGING
+        ===================================================== */
+
+        .packaging {
+            padding: 135px 7vw;
+        }
+
+        .packaging-title {
+            margin-top: 18px;
+
+            max-width: 800px;
+
+            font-size: clamp(48px, 6vw, 85px);
+
+            line-height: .86;
+
+            letter-spacing: -.065em;
+        }
+
+        .packaging-title em {
+            color: var(--olive);
+
+            font-family: "Playfair Display", serif;
+
+            font-weight: 500;
+        }
+
+        .packaging-grid {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 25px;
+
+            margin-top: 65px;
+        }
+
+        .pack-card {
+            position: relative;
+
+            min-height: 470px;
+
+            overflow: hidden;
+
+            border-radius: 30px;
+        }
+
+        .pack-card img {
+            height: 100%;
+
+            object-fit: cover;
+
+            transition: transform .8s ease;
+        }
+
+        .pack-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .pack-card-content {
+            position: absolute;
+
+            left: 25px;
+            right: 25px;
+            bottom: 25px;
+
+            padding: 22px;
+
+            background: rgba(251,249,243,.9);
+
+            backdrop-filter: blur(10px);
+
+            border-radius: 18px;
+        }
+
+        .pack-card-content small {
+            color: var(--saffron);
+
+            font-size: 9px;
+
+            font-weight: 700;
+
+            letter-spacing: .15em;
+        }
+
+        .pack-card-content h3 {
+            margin-top: 8px;
+
+            font-size: 25px;
+        }
+
+        .pack-card-content p {
+            margin-top: 8px;
+
+            color: #727067;
+
+            font-size: 11px;
+
+            line-height: 1.7;
+        }
+
+
+        /* =====================================================
+           VISUAL STORY
+        ===================================================== */
+
+        .visual-story {
+            padding: 0 7vw 135px;
+
+            background: var(--cream);
+        }
+
+        .visual-story-header {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: end;
+
+            gap: 60px;
+
+            margin-bottom: 55px;
+        }
+
+        .visual-story-header h2 {
+            margin-top: 18px;
+
+            max-width: 800px;
+
+            font-size: clamp(48px, 6vw, 86px);
+
+            line-height: .86;
+
+            letter-spacing: -.065em;
+        }
+
+        .visual-story-header h2 em {
+            color: var(--olive);
+
+            font-family: "Playfair Display", serif;
+
+            font-weight: 500;
+        }
+
+        .visual-story-header p {
+            max-width: 360px;
+
+            color: #6c6a61;
+
+            font-size: 12px;
+
+            line-height: 1.85;
+        }
+
+
+        /* Main collage */
+
+        .visual-collage {
+            display: grid;
+
+            grid-template-columns: 1.35fr .65fr;
+
+            gap: 25px;
+        }
+
+        .visual-main {
+            min-height: 620px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            border-radius: 32px;
+
+            background: var(--ink);
+        }
+
+        .visual-main img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            transition: transform .9s ease;
+        }
+
+        .visual-main:hover img {
+            transform: scale(1.045);
+        }
+
+        .visual-side {
+            display: grid;
+
+            grid-template-rows: 1fr 1fr;
+
+            gap: 25px;
+        }
+
+        .visual-small {
+            min-height: 295px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            border-radius: 30px;
+
+            background: var(--ink);
+        }
+
+        .visual-small img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            transition: transform .8s ease;
+        }
+
+        .visual-small:hover img {
+            transform: scale(1.06);
+        }
+
+        .visual-label {
+            position: absolute;
+
+            left: 22px;
+            bottom: 22px;
+
+            z-index: 2;
+
+            padding: 12px 16px;
+
+            background: rgba(251,249,243,.92);
+
+            color: var(--ink);
+
+            font-size: 9px;
+
+            font-weight: 700;
+
+            letter-spacing: .14em;
+        }
+
+
+        /* Three-image strip */
+
+        .visual-strip {
+            margin-top: 25px;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1.4fr 1fr;
+
+            gap: 25px;
+        }
+
+        .visual-strip-card {
+            height: 390px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            border-radius: 28px;
+
+            background: var(--ink);
+        }
+
+        .visual-strip-card img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            transition: transform .8s ease;
+        }
+
+        .visual-strip-card:hover img {
+            transform: scale(1.06);
+        }
+
+
+        /* Detail row */
+
+        .detail-row {
+            margin-top: 25px;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr 1fr;
+
+            gap: 25px;
+        }
+
+        .detail-card {
+            height: 300px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            border-radius: 26px;
+
+            background: var(--ink);
+        }
+
+        .detail-card img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            transition: transform .8s ease;
+        }
+
+        .detail-card:hover img {
+            transform: scale(1.07);
+        }
+
+
+        /* =====================================================
+           MARQUEE
+        ===================================================== */
+
+        .marquee {
+            overflow: hidden;
+
+            background: var(--saffron);
+
+            color: var(--ink);
+
+            padding: 20px 0;
+
+            white-space: nowrap;
+        }
+
+        .marquee-track {
+            display: inline-flex;
+
+            animation: scrollText 20s linear infinite;
+        }
+
+        .marquee span {
+            margin: 0 28px;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            letter-spacing: .16em;
+
+            text-transform: uppercase;
+        }
+
+        .marquee .dot {
+            font-family: "Playfair Display", serif;
+
+            font-size: 21px;
+        }
+
+        @keyframes scrollText {
+
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+
+        }
+
+
+        /* =====================================================
+           COMPLETE JOURNEY
+        ===================================================== */
+
+        .closing {
+            min-height: 650px;
+
+            padding: 120px 7vw;
+
+            position: relative;
+
+            isolation: isolate;
+
+            overflow: hidden;
+
+            color: white;
+
+            display: flex;
+
+            align-items: end;
+
+            background: var(--ink);
+        }
+
+        .closing::before {
+            content: "";
+
+            position: absolute;
+
+            inset: -35px;
+
+            z-index: -2;
+
+            background:
+                url("images/18_hing_manufacturing_closing.png")
+                center/cover no-repeat;
+
+            filter: blur(8px);
+
+            transform: scale(1.06);
+        }
+
+        .closing::after {
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            z-index: -1;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(23,23,20,.90),
+                    rgba(23,23,20,.56) 55%,
+                    rgba(23,23,20,.76)
+                );
+        }
+
+        .closing-content {
+            max-width: 900px;
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+        .closing-label {
+            color: #e3a46c;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            letter-spacing: .2em;
+
+            text-transform: uppercase;
+        }
+
+        .closing h2 {
+            margin-top: 18px;
+
+            font-size: clamp(55px, 7vw, 105px);
+
+            line-height: .83;
+
+            letter-spacing: -.07em;
+        }
+
+        .closing h2 em {
+            color: #e3a46c;
+
+            font-family: "Playfair Display", serif;
+
+            font-weight: 500;
+        }
+
+        .closing p {
+            max-width: 520px;
+
+            margin-top: 28px;
+
+            color: #d4d2c8;
+
+            font-size: 13px;
+
+            line-height: 1.8;
+        }
+
+        .closing-btn {
+            display: inline-block;
+
+            margin-top: 30px;
+
+            padding: 16px 24px;
+
+            background: white;
+
+            color: var(--ink);
+
+            border-radius: 28px;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            transition: .3s ease;
+        }
+
+        .closing-btn:hover {
+            background: var(--saffron);
+
+            color: white;
+
+            transform: translateY(-3px);
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+            background: var(--ink);
+
+            color: white;
+
+            padding: 75px 7vw 30px;
+        }
+
+        .footer-top {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: end;
+
+            gap: 60px;
+
+            padding-bottom: 50px;
+
+            border-bottom: 1px solid rgba(255,255,255,.12);
+        }
+
+        .footer-brand {
+            font-size: 30px;
+
+            font-weight: 700;
+
+            letter-spacing: .08em;
+        }
+
+        .footer-brand small {
+            display: block;
+
+            color: #77766e;
+
+            font-size: 9px;
+
+            margin-top: 8px;
+
+            letter-spacing: .16em;
+        }
+
+        .footer-editorial {
+            display: flex;
+
+            align-items: center;
+
+            gap: 45px;
+        }
+
+        .footer-tagline {
+            max-width: 360px;
+
+            color: #aaa99e;
+
+            font-family: "Playfair Display", serif;
+
+            font-size: 21px;
+
+            line-height: 1.35;
+
+            font-style: italic;
+        }
+
+        .footer-cta {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 18px;
+
+            padding: 15px 20px;
+
+            border: 1px solid rgba(255,255,255,.28);
+
+            color: white;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            letter-spacing: .12em;
+
+            transition: .3s ease;
+        }
+
+        .footer-cta span {
+            color: #d98b49;
+
+            font-size: 17px;
+
+            transition: transform .3s ease;
+        }
+
+        .footer-cta:hover {
+            background: #d98b49;
+
+            border-color: #d98b49;
+        }
+
+        .footer-cta:hover span {
+            color: white;
+
+            transform: translateX(4px);
+        }
+
+        .footer-bottom {
+            padding-top: 25px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            color: #68675f;
+
+            font-size: 11px;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 1000px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .manufacturing-hero {
+                grid-template-columns: 1fr;
+
+                padding-top: 140px;
+            }
+
+            .hero-visual {
+                height: 500px;
+            }
+
+            .process-intro-grid,
+            .quality-grid,
+            .visual-story-header {
+                grid-template-columns: 1fr;
+
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+            .flow-heading {
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+            .visual-collage {
+                grid-template-columns: 1fr;
+            }
+
+            .visual-side {
+                grid-template-columns: 1fr 1fr;
+
+                grid-template-rows: none;
+            }
+        }
+
+
+        @media (max-width: 700px) {
+
+            .nav-wrap {
+                width: calc(100% - 24px);
+
+                top: 12px;
+            }
+
+            .navbar {
+                height: 68px;
+
+                padding: 0 13px;
+            }
+
+            .brand-name {
+                font-size: 12px;
+            }
+
+            .brand-sub {
+                font-size: 7px;
+            }
+
+            .nav-button {
+                padding: 11px 15px;
+
+                font-size: 11px;
+            }
+
+            .manufacturing-hero {
+                padding: 125px 22px 70px;
+
+                gap: 45px;
+            }
+
+            .manufacturing-hero h1 {
+                font-size: 65px;
+            }
+
+            .manufacturing-hero h1 em {
+                margin-left: 20px;
+            }
+
+            .hero-visual {
+                height: 470px;
+            }
+
+            .process-intro,
+            .process-flow,
+            .quality,
+            .packaging,
+            .visual-story {
+                padding-left: 22px;
+
+                padding-right: 22px;
+            }
+
+            .process-intro {
+                padding-top: 90px;
+            }
+
+            .process-cards {
+                padding: 0 22px 90px;
+
+                grid-template-columns: 1fr;
+            }
+
+            .process-card {
+                min-height: 500px;
+            }
+
+            .flow-list {
+                margin-top: 50px;
+            }
+
+            .flow-row {
+                grid-template-columns: 45px 1fr 35px;
+            }
+
+            .flow-row p {
+                grid-column: 2;
+            }
+
+            .quality {
+                padding-top: 90px;
+
+                padding-bottom: 90px;
+            }
+
+            .quality-image {
+                height: 450px;
+            }
+
+            .packaging {
+                padding-top: 90px;
+
+                padding-bottom: 90px;
+            }
+
+            .packaging-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pack-card {
+                min-height: 400px;
+            }
+
+            .visual-story {
+                padding-bottom: 90px;
+            }
+
+            .visual-story-header {
+                gap: 30px;
+            }
+
+            .visual-collage {
+                grid-template-columns: 1fr;
+            }
+
+            .visual-main {
+                min-height: 500px;
+            }
+
+            .visual-side {
+                grid-template-columns: 1fr;
+
+                grid-template-rows: 300px 300px;
+            }
+
+            .visual-strip {
+                grid-template-columns: 1fr;
+            }
+
+            .visual-strip-card {
+                height: 360px;
+            }
+
+            .detail-row {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-card {
+                height: 330px;
+            }
+
+            .closing {
+                min-height: 550px;
+
+                padding: 90px 22px;
+            }
+
+            footer {
+                padding-left: 22px;
+
+                padding-right: 22px;
+            }
+
+            .footer-top,
+            .footer-bottom,
+            .footer-editorial {
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+            .footer-editorial {
+                gap: 25px;
+            }
+
+            .footer-tagline {
+                font-size: 19px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         NAVIGATION
+    ===================================================== -->
+
+    <div class="nav-wrap">
+
+        <nav class="navbar">
+
+
+            <a href="index.html" class="brand">
+
+                <div class="brand-mark">
+                    S
+                </div>
+
+                <div>
+
+                    <div class="brand-name">
+                        SAVRASA
+                    </div>
+
+                    <span class="brand-sub">
+                        HING MANUFACTURING
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <div class="nav-links">
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="about.html">
+                    About
+                </a>
+
+                <a href="services.html" class="active">
+                    Manufacturing
+                </a>
+
+                <a href="faq.html">
+                    FAQ
+                </a>
+
+                <a href="contact.html">
+                    Contact
+                </a>
+
+            </div>
+
+
+            <a href="contact.html" class="nav-button">
+                Enquire
+            </a>
+
+
+        </nav>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         HERO
+    ===================================================== -->
+
+    <main>
+
+
+        <section class="manufacturing-hero">
+
+
+            <div>
+
+                <div class="hero-label">
+                    Manufacturing System
+                </div>
+
+
+                <h1>
+                    The journey
+                    <em>matters.</em>
+                </h1>
+
+
+                <p class="hero-description">
+                    From raw material handling to processing,
+                    blending, quality control, packaging and
+                    dispatch, every stage contributes to the
+                    finished character of the product.
+                </p>
+
+
+                <div class="hero-meta">
+
+                    <div>
+                        <span>01</span>
+                        Material
+                    </div>
+
+                    <div>
+                        <span>02</span>
+                        Process
+                    </div>
+
+                    <div>
+                        <span>03</span>
+                        Quality
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-visual">
+
+                <img
+                    src="images/04_hing_processing_machinery.png"
+                    alt="Hing processing machinery"
+                >
+
+                <div class="hero-image-tag">
+                    CONTROLLED PROCESSING
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================================
+             PROCESS INTRO
+        ===================================================== -->
+
+        <section class="process-intro">
+
+
+            <div class="section-label">
+                01 / Manufacturing overview
+            </div>
+
+
+            <div class="process-intro-grid">
+
+
+                <h2>
+                    One material.
+                    <em>Multiple stages.</em>
+                </h2>
+
+
+                <p>
+                    Manufacturing is a connected system.
+                    Preparation affects processing. Processing
+                    affects blending. Blending affects the final
+                    product. That's why every stage matters.
+                </p>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================================
+             PROCESS CARDS
+        ===================================================== -->
+
+        <section class="process-cards">
+
+
+            <article class="process-card">
+
+                <img
+                    src="images/03_raw_material_handling.png"
+                    alt="Raw material handling"
+                >
+
+                <div class="process-card-arrow">
+                    ↗
+                </div>
+
+                <div class="process-card-content">
+
+                    <div class="process-card-number">
+                        01 / PREPARATION
+                    </div>
+
+                    <h3>
+                        Start with the material.
+                    </h3>
+
+                    <p>
+                        Raw material is received, handled and
+                        prepared according to defined production
+                        requirements.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="process-card">
+
+                <img
+                    src="images/05_hing_processing_operation.png"
+                    alt="Hing processing operation"
+                >
+
+                <div class="process-card-arrow">
+                    ↗
+                </div>
+
+                <div class="process-card-content">
+
+                    <div class="process-card-number">
+                        02 / PROCESSING
+                    </div>
+
+                    <h3>
+                        Transform with control.
+                    </h3>
+
+                    <p>
+                        Processing equipment and defined operating
+                        stages help transform the material in a
+                        controlled manufacturing environment.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="process-card">
+
+                <img
+                    src="images/06_hing_blending_process.png"
+                    alt="Hing blending process"
+                >
+
+                <div class="process-card-arrow">
+                    ↗
+                </div>
+
+                <div class="process-card-content">
+
+                    <div class="process-card-number">
+                        03 / BLENDING
+                    </div>
+
+                    <h3>
+                        Build consistency.
+                    </h3>
+
+                    <p>
+                        Controlled blending brings the processed
+                        material together to support uniformity
+                        across production.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="process-card">
+
+                <img
+                    src="images/07_hing_quality_control_lab.png"
+                    alt="Hing quality control laboratory"
+                >
+
+                <div class="process-card-arrow">
+                    ↗
+                </div>
+
+                <div class="process-card-content">
+
+                    <div class="process-card-number">
+                        04 / QUALITY
+                    </div>
+
+                    <h3>
+                        Check every result.
+                    </h3>
+
+                    <p>
+                        Quality checks help verify the finished
+                        material before it moves toward packaging
+                        and supply.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+        </section>
+
+
+
+        <!-- =====================================================
+             PRODUCTION FLOW
+        ===================================================== -->
+
+        <section class="process-flow">
+
+
+            <div class="flow-heading">
+
+
+                <div>
+
+                    <div class="section-label">
+                        02 / The production flow
+                    </div>
+
+
+                    <h2>
+                        Precision lives
+                        <em>between the steps.</em>
+                    </h2>
+
+                </div>
+
+
+                <p>
+                    A reliable manufacturing system depends on
+                    how smoothly each stage connects to the next.
+                    Our process is built around that continuity.
+                </p>
+
+
+            </div>
+
+
+
+            <div class="flow-list">
+
+
+                <div class="flow-row">
+
+                    <div class="flow-num">
+                        01
+                    </div>
+
+                    <h3>
+                        Raw Material
+                    </h3>
+
+                    <p>
+                        Incoming material is prepared for controlled
+                        production handling.
+                    </p>
+
+                    <div class="flow-arrow">
+                        →
+                    </div>
+
+                </div>
+
+
+                <div class="flow-row">
+
+                    <div class="flow-num">
+                        02
+                    </div>
+
+                    <h3>
+                        Preparation
+                    </h3>
+
+                    <p>
+                        Material moves through the required preparation
+                        stage before processing.
+                    </p>
+
+                    <div class="flow-arrow">
+                        →
+                    </div>
+
+                </div>
+
+
+                <div class="flow-row">
+
+                    <div class="flow-num">
+                        03
+                    </div>
+
+                    <h3>
+                        Processing
+                    </h3>
+
+                    <p>
+                        Controlled equipment performs the core
+                        transformation stage.
+                    </p>
+
+                    <div class="flow-arrow">
+                        →
+                    </div>
+
+                </div>
+
+
+                <div class="flow-row">
+
+                    <div class="flow-num">
+                        04
+                    </div>
+
+                    <h3>
+                        Blending
+                    </h3>
+
+                    <p>
+                        Material is blended according to defined
+                        production requirements.
+                    </p>
+
+                    <div class="flow-arrow">
+                        →
+                    </div>
+
+                </div>
+
+
+                <div class="flow-row">
+
+                    <div class="flow-num">
+                        05
+                    </div>
+
+                    <h3>
+                        Quality Control
+                    </h3>
+
+                    <p>
+                        Finished material is inspected before moving
+                        toward final preparation.
+                    </p>
+
+                    <div class="flow-arrow">
+                        →
+                    </div>
+
+                </div>
+
+
+                <div class="flow-row">
+
+                    <div class="flow-num">
+                        06
+                    </div>
+
+                    <h3>
+                        Packaging & Dispatch
+                    </h3>
+
+                    <p>
+                        Approved product is prepared for storage,
+                        packaging and dependable supply.
+                    </p>
+
+                    <div class="flow-arrow">
+                        →
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================================
+             QUALITY
+        ===================================================== -->
+
+        <section class="quality">
+
+
+            <div class="quality-grid">
+
+
+                <div class="quality-copy">
+
+
+                    <div class="section-label">
+                        03 / Quality control
+                    </div>
+
+
+                    <h2>
+                        Consistency is
+                        <em>the standard.</em>
+                    </h2>
+
+
+                    <p>
+                        Quality is integrated into the manufacturing
+                        journey rather than treated as a final
+                        afterthought. Inspection and controlled
+                        handling help ensure that finished material
+                        meets the intended requirements.
+                    </p>
+
+
+                </div>
+
+
+                <div class="quality-image">
+
+                    <img
+                        src="images/08_hing_quality_inspection.png"
+                        alt="Hing quality inspection"
+                    >
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================================
+             PACKAGING
+        ===================================================== -->
+
+        <section class="packaging">
+
+
+            <div class="section-label">
+                04 / Ready for supply
+            </div>
+
+
+            <h2 class="packaging-title">
+                Finished carefully.
+                <em>Prepared properly.</em>
+            </h2>
+
+
+
+            <div class="packaging-grid">
+
+
+                <article class="pack-card">
+
+                    <img
+                        src="images/11_hing_packaging_line.png"
+                        alt="Hing packaging line"
+                    >
+
+                    <div class="pack-card-content">
+
+                        <small>
+                            01 / PACKAGING
+                        </small>
+
+                        <h3>
+                            Ready for the next stage.
+                        </h3>
+
+                        <p>
+                            Finished product is prepared according
+                            to its packaging and handling requirements.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="pack-card">
+
+                    <img
+                        src="images/13_hing_storage_warehouse.png"
+                        alt="Hing storage warehouse"
+                    >
+
+                    <div class="pack-card-content">
+
+                        <small>
+                            02 / STORAGE & SUPPLY
+                        </small>
+
+                        <h3>
+                            From production to supply.
+                        </h3>
+
+                        <p>
+                            Organised storage and dispatch preparation
+                            complete the manufacturing journey.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================================
+             VISUAL MANUFACTURING STORY
+        ===================================================== -->
+
+        <section class="visual-story">
+
+
+            <div class="visual-story-header">
+
+
+                <div>
+
+                    <div class="section-label">
+                        05 / Inside the operation
+                    </div>
+
+
+                    <h2>
+                        Made through
+                        <em>many hands.</em>
+                    </h2>
+
+                </div>
+
+
+                <p>
+                    Behind every finished product is a sequence of
+                    people, materials, equipment and decisions
+                    working together to create consistency at scale.
+                </p>
+
+
+            </div>
+
+
+
+            <!-- MAIN COLLAGE -->
+
+            <div class="visual-collage">
+
+
+                <article class="visual-main">
+
+                    <img
+                        src="images/01_hing_manufacturing_facility.png"
+                        alt="Savrasa manufacturing facility"
+                    >
+
+                    <div class="visual-label">
+                        THE FACILITY
+                    </div>
+
+                </article>
+
+
+                <div class="visual-side">
+
+
+                    <article class="visual-small">
+
+                        <img
+                            src="images/02_raw_asafoetida_resin.png"
+                            alt="Raw asafoetida resin"
+                        >
+
+                        <div class="visual-label">
+                            RAW MATERIAL
+                        </div>
+
+                    </article>
+
+
+                    <article class="visual-small">
+
+                        <img
+                            src="images/09_hing_production_floor.png"
+                            alt="Hing production floor"
+                        >
+
+                        <div class="visual-label">
+                            PRODUCTION FLOOR
+                        </div>
+
+                    </article>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- THREE IMAGE STRIP -->
+
+            <div class="visual-strip">
+
+
+                <article class="visual-strip-card">
+
+                    <img
+                        src="images/10_hing_manufacturing_worker.png"
+                        alt="Hing manufacturing worker"
+                    >
+
+                    <div class="visual-label">
+                        PEOPLE & PROCESS
+                    </div>
+
+                </article>
+
+
+                <article class="visual-strip-card">
+
+                    <img
+                        src="images/12_hing_bulk_packaging.png"
+                        alt="Hing bulk packaging"
+                    >
+
+                    <div class="visual-label">
+                        BULK PACKAGING
+                    </div>
+
+                </article>
+
+
+                <article class="visual-strip-card">
+
+                    <img
+                        src="images/14_hing_facility_exterior.png"
+                        alt="Savrasa facility exterior"
+                    >
+
+                    <div class="visual-label">
+                        THE FACILITY
+                    </div>
+
+                </article>
+
+
+            </div>
+
+
+
+            <!-- DETAIL ROW -->
+
+            <div class="detail-row">
+
+
+                <article class="detail-card">
+
+                    <img
+                        src="images/15_hing_processing_detail.png"
+                        alt="Hing processing detail"
+                    >
+
+                    <div class="visual-label">
+                        PROCESS DETAIL
+                    </div>
+
+                </article>
+
+
+                <article class="detail-card">
+
+                    <img
+                        src="images/16_hing_manufacturing_team.png"
+                        alt="Hing manufacturing team"
+                    >
+
+                    <div class="visual-label">
+                        THE TEAM
+                    </div>
+
+                </article>
+
+
+                <article class="detail-card">
+
+                    <img
+                        src="images/17_hing_bulk_dispatch.png"
+                        alt="Hing bulk dispatch"
+                    >
+
+                    <div class="visual-label">
+                        BULK DISPATCH
+                    </div>
+
+                </article>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================================
+             MARQUEE
+        ===================================================== -->
+
+        <div class="marquee">
+
+            <div class="marquee-track">
+
+                <span>MATERIAL</span>
+
+                <span class="dot">✦</span>
+
+                <span>PROCESSING</span>
+
+                <span class="dot">✦</span>
+
+                <span>BLENDING</span>
+
+                <span class="dot">✦</span>
+
+                <span>QUALITY</span>
+
+                <span class="dot">✦</span>
+
+                <span>PACKAGING</span>
+
+                <span class="dot">✦</span>
+
+                <span>SUPPLY</span>
+
+                <span class="dot">✦</span>
+
+                <span>MATERIAL</span>
+
+                <span class="dot">✦</span>
+
+                <span>PROCESSING</span>
+
+                <span class="dot">✦</span>
+
+                <span>BLENDING</span>
+
+                <span class="dot">✦</span>
+
+                <span>QUALITY</span>
+
+                <span class="dot">✦</span>
+
+                <span>PACKAGING</span>
+
+                <span class="dot">✦</span>
+
+                <span>SUPPLY</span>
+
+                <span class="dot">✦</span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =====================================================
+             COMPLETE JOURNEY
+        ===================================================== -->
+
+        <section class="closing">
+
+
+            <div class="closing-content">
+
+
+                <div class="closing-label">
+                    The complete journey
+                </div>
+
+
+                <h2>
+                    From material
+                    to <em>movement.</em>
+                </h2>
+
+
+                <p>
+                    A finished product is only as dependable as
+                    the process behind it. Savrasa connects every
+                    stage into one controlled manufacturing journey.
+                </p>
+
+
+                <a
+                    href="contact.html"
+                    class="closing-btn"
+                >
+                    Discuss Your Requirement →
+                </a>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ===================================================== -->
+
+    <footer>
+
+
+        <div class="footer-top">
+
+
+            <div class="footer-brand">
+
+                SAVRASA
+
+                <small>
+                    HING MANUFACTURING
+                </small>
+
+            </div>
+
+
+            <div class="footer-editorial">
+
+
+                <p class="footer-tagline">
+                    From distinctive material to dependable supply.
+                </p>
+
+
+                <a
+                    href="contact.html"
+                    class="footer-cta"
+                >
+                    START A CONVERSATION
+
+                    <span>
+                        →
+                    </span>
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <span>
+                © 2026 Savrasa Manufacturing
+            </span>
+
+            <span>
+                Material · Process · Precision
+            </span>
+
+        </div>
+
+
+    </footer>
+
+
+</body>
+</html>
